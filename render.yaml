@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: bug-bounty-scanner
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: SCANNER_API_KEY
+        generateValue: true
